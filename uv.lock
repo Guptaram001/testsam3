@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.10.*"
 resolution-markers = [
     "sys_platform == 'darwin'",
@@ -857,6 +857,15 @@ wheels = [
 ]
 
 [[package]]
+name = "einops"
+version = "0.8.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/2c/77/850bef8d72ffb9219f0b1aac23fbc1bf7d038ee6ea666f331fa273031aa2/einops-0.8.2.tar.gz", hash = "sha256:609da665570e5e265e27283aab09e7f279ade90c4f01bcfca111f3d3e13f2827", size = 56261, upload-time = "2026-01-26T04:13:17.638Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl", hash = "sha256:54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193", size = 65638, upload-time = "2026-01-26T04:13:18.546Z" },
+]
+
+[[package]]
 name = "exceptiongroup"
 version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -983,6 +992,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/8b/02/0835e6ab9cfc03916fe3f78c0956cfcdb6ff2669ffa6651065d5ebf7fc98/fsspec-2025.7.0.tar.gz", hash = "sha256:786120687ffa54b8283d942929540d8bc5ccfa820deb555a2b5d0ed2b737bf58", size = 304432, upload-time = "2025-07-15T16:05:21.19Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2f/e0/014d5d9d7a4564cf1c40b5039bc882db69fd881111e03ab3657ac0b218e2/fsspec-2025.7.0-py3-none-any.whl", hash = "sha256:8b012e39f63c7d5f10474de957f3ab793b47b45ae7d39f2fb735f8bbe25c0e21", size = 199597, upload-time = "2025-07-15T16:05:19.529Z" },
+]
+
+[[package]]
+name = "ftfy"
+version = "6.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "wcwidth" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/97/16/79c6e17bd3465f6498282dd23813846c68cd0989fe60bfef68bb1918d041/ftfy-6.1.1.tar.gz", hash = "sha256:bfc2019f84fcd851419152320a6375604a0f1459c281b5b199b2cd0d2e727f8f", size = 63156, upload-time = "2022-02-09T19:44:17.423Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/1e/bf736f9576a8979752b826b75cbd83663ff86634ea3055a766e2d8ad3ee5/ftfy-6.1.1-py3-none-any.whl", hash = "sha256:0ffd33fce16b54cccaec78d6ec73d95ad370e5df5a25255c8966a6147bd667ca", size = 53098, upload-time = "2022-02-09T19:44:15.655Z" },
 ]
 
 [[package]]
@@ -1286,6 +1307,7 @@ source = { editable = "inference_ray" }
 dependencies = [
     { name = "click" },
     { name = "data" },
+    { name = "einops" },
     { name = "filterpy" },
     { name = "floodlight" },
     { name = "gpustat" },
@@ -1307,11 +1329,13 @@ dependencies = [
     { name = "pillow" },
     { name = "pip" },
     { name = "protobuf" },
+    { name = "pycocotools" },
     { name = "ray", extra = ["serve", "serve-grpc"] },
     { name = "requests" },
     { name = "rfdetr" },
     { name = "scikit-learn" },
     { name = "scipy" },
+    { name = "setuptools" },
     { name = "tabulate" },
     { name = "tensorboard" },
     { name = "thop" },
@@ -1327,6 +1351,7 @@ dependencies = [
 tracking = [
     { name = "bytetrack" },
     { name = "gta-link" },
+    { name = "sam3" },
     { name = "torchreid" },
 ]
 
@@ -1335,6 +1360,7 @@ requires-dist = [
     { name = "bytetrack", marker = "extra == 'tracking'", directory = "inference_ray/third_party/ByteTrack" },
     { name = "click", specifier = "==8.2.1" },
     { name = "data", editable = "packages/data" },
+    { name = "einops", specifier = ">=0.8" },
     { name = "filterpy" },
     { name = "floodlight", specifier = "==1.1.0" },
     { name = "gpustat", specifier = ">=1.1.1" },
@@ -1358,11 +1384,14 @@ requires-dist = [
     { name = "pillow" },
     { name = "pip", specifier = ">=25.0.1" },
     { name = "protobuf", specifier = ">=5.29.3" },
+    { name = "pycocotools", specifier = ">=2.0.8" },
     { name = "ray", extras = ["serve", "serve-grpc"] },
     { name = "requests", specifier = ">=2.32.3" },
     { name = "rfdetr", specifier = "==1.5.0" },
+    { name = "sam3", marker = "extra == 'tracking'", directory = "inference_ray/third_party/sam3" },
     { name = "scikit-learn", specifier = ">=1.6.1" },
     { name = "scipy", specifier = ">=1.15.2" },
+    { name = "setuptools", specifier = "<81" },
     { name = "tabulate" },
     { name = "tensorboard" },
     { name = "thop" },
@@ -1412,6 +1441,17 @@ requires-dist = [
     { name = "grpcio", specifier = "==1.71.0" },
     { name = "protobuf", specifier = ">=5.29.3" },
 ]
+
+[[package]]
+name = "iopath"
+version = "0.1.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "portalocker" },
+    { name = "tqdm" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/72/73/b3d451dfc523756cf177d3ebb0af76dc7751b341c60e2a21871be400ae29/iopath-0.1.10.tar.gz", hash = "sha256:3311c16a4d9137223e20f141655759933e1eda24f8bff166af834af3c645ef01", size = 42226, upload-time = "2022-07-09T19:00:50.866Z" }
 
 [[package]]
 name = "iso8601"
@@ -2213,6 +2253,15 @@ wheels = [
 ]
 
 [[package]]
+name = "portalocker"
+version = "4.4.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/d9/586fb0510fdfbd95a86f9d5c5046463aca41a55f6573d1a5a082a62e0acb/portalocker-4.4.2.tar.gz", hash = "sha256:7ac85bb2aa3c7873bf2ac72586fc6154afa4671ac786994a16617a6b7ccb3e5e", size = 310698, upload-time = "2026-10-28T00:24:58.214Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e8/43/bca094221a0f9f592fe1e982d090a92075aa302ecaa92c94cc6268a39b2c/portalocker-4.4.2-py3-none-any.whl", hash = "sha256:e661b91af34fc1806740f8e0e42990fe55cd85cbae55675ac48a400a9656a51b", size = 129702, upload-time = "2026-10-28T00:24:56.625Z" },
+]
+
+[[package]]
 name = "prices"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2919,6 +2968,68 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/1b/6d/3fba214c1e5e0f69991677ec3bc17023f0421776975e1de0c682dca475e2/safetensors-0.8.0-cp310-abi3-win_amd64.whl", hash = "sha256:096ec1a98435df7beb08853bb5aa9081a84f23d0adc67ed1a0a10550f608373f", size = 355540, upload-time = "2026-06-09T07:52:27.832Z" },
     { url = "https://files.pythonhosted.org/packages/8d/fc/7eedc3510d97878876e32774eebbeb61c43f148a96e915c84229a3e967aa/safetensors-0.8.0-cp310-abi3-win_arm64.whl", hash = "sha256:f7838e5135a406ad3e02efdcb8cf2e5397d368b0154537c4fec682dbc544d452", size = 340500, upload-time = "2026-06-09T07:52:26.745Z" },
 ]
+
+[[package]]
+name = "sam3"
+source = { directory = "inference_ray/third_party/sam3" }
+dependencies = [
+    { name = "ftfy" },
+    { name = "huggingface-hub" },
+    { name = "iopath" },
+    { name = "numpy" },
+    { name = "regex" },
+    { name = "timm" },
+    { name = "tqdm" },
+    { name = "typing-extensions" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "black", marker = "extra == 'dev'", specifier = "==24.2.0" },
+    { name = "decord", marker = "extra == 'notebooks'" },
+    { name = "einops", marker = "extra == 'notebooks'" },
+    { name = "fairscale", marker = "extra == 'train'" },
+    { name = "ftfy", specifier = "==6.1.1" },
+    { name = "fvcore", marker = "extra == 'train'" },
+    { name = "gitpython", marker = "extra == 'dev'", specifier = "==3.1.31" },
+    { name = "huggingface-hub" },
+    { name = "hydra-core", marker = "extra == 'train'" },
+    { name = "iopath", specifier = ">=0.1.10" },
+    { name = "ipycanvas", marker = "extra == 'notebooks'" },
+    { name = "ipympl", marker = "extra == 'notebooks'" },
+    { name = "ipywidgets", marker = "extra == 'notebooks'" },
+    { name = "jupyter", marker = "extra == 'notebooks'" },
+    { name = "matplotlib", marker = "extra == 'notebooks'" },
+    { name = "notebook", marker = "extra == 'notebooks'" },
+    { name = "numba", marker = "extra == 'dev'" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "opencv-python", marker = "extra == 'dev'" },
+    { name = "opencv-python", marker = "extra == 'notebooks'" },
+    { name = "pandas", marker = "extra == 'dev'" },
+    { name = "pycocotools", marker = "extra == 'dev'" },
+    { name = "pycocotools", marker = "extra == 'notebooks'" },
+    { name = "pytest", marker = "extra == 'dev'" },
+    { name = "pytest-cov", marker = "extra == 'dev'" },
+    { name = "python-rapidjson", marker = "extra == 'dev'" },
+    { name = "regex" },
+    { name = "ruff-api", marker = "extra == 'dev'", specifier = "==0.1.0" },
+    { name = "scikit-image", marker = "extra == 'notebooks'" },
+    { name = "scikit-image", marker = "extra == 'train'" },
+    { name = "scikit-learn", marker = "extra == 'notebooks'" },
+    { name = "scikit-learn", marker = "extra == 'train'" },
+    { name = "scipy", marker = "extra == 'train'" },
+    { name = "submitit", marker = "extra == 'train'" },
+    { name = "tensorboard", marker = "extra == 'train'" },
+    { name = "timm", specifier = ">=1.0.17" },
+    { name = "torchmetrics", marker = "extra == 'train'" },
+    { name = "tqdm" },
+    { name = "typing-extensions" },
+    { name = "ufmt", marker = "extra == 'dev'", specifier = "==2.8.0" },
+    { name = "usort", marker = "extra == 'dev'", specifier = "==1.0.2" },
+    { name = "yt-dlp", marker = "extra == 'dev'" },
+    { name = "zstandard", marker = "extra == 'train'" },
+]
+provides-extras = ["dev", "notebooks", "train"]
 
 [[package]]
 name = "scikit-learn"

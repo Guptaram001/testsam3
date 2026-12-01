@@ -28,3 +28,4 @@ from .kpi_data import KpiData
 from .reid_data import ReIDData
 from .team_data import TeamsData
 from .video_asset_data import VideoAssetData
+from .coco_data import CocoData

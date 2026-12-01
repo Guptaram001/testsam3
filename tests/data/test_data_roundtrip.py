@@ -25,6 +25,7 @@ SAMPLES = {
     "StringData": dict(text="Tor für Fulda"),
     "StringsData": dict(strings=[StringData(text="a"), StringData(text="b")]),
     "ShotsData": dict(shots=[Shot(start=0.0, end=2.5), Shot(start=2.5, end=4.0)]),
+    "CocoData": dict(summary={"images": 2, "annotations": 3, "categories": ["person"]}),
 }
 
 # Registered types without a sample yet. Shrink this list; don't grow it.

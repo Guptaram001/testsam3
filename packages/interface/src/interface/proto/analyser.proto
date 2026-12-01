@@ -72,6 +72,7 @@ enum PluginDataType {
   NDARRAY_DATA = 25;
   REID_DATA = 26;
   TEAMS_DATA = 27;
+  COCO_DATA=28;
 }
 
 message PluginInfoData {

@@ -76,3 +76,26 @@ class PluginRunResultList(ApiView):
         except Exception:
             logger.exception("Failed to list plugin run results")
             return JsonResponse({"status": "error"})
+
+class PluginRunResultCoco(ApiView):
+    """The COCO JSON of a sam3_pcs run as a file download."""
+
+    def get(self, request):
+        try:
+            plugin_run_id = uuid.UUID(request.GET.get("plugin_run_id", ""))
+        except ValueError:
+            return error_response("missing_values")
+        result = readable(PluginRunResult, request.user).filter(
+            plugin_run_id=plugin_run_id, type=PluginRunResult.TYPE_COCO
+        ).first()
+        data = DataManager("/predictions/").load(result.data_id) if result else None
+        if data is None:
+            return error_response("not_exist")
+
+        def stream():
+            with data:
+                yield from data.iter_json()
+
+        response = StreamingHttpResponse(stream(), content_type="application/json")
+        response["Content-Disposition"] = f'attachment; filename="sam3_coco_{plugin_run_id.hex}.json"'
+        return response

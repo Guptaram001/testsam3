@@ -12,3 +12,4 @@ from .kpi_computation import *
 from .osnet_reid import *
 from .team_clustering import *
 from .pitch_filter import *
+from .sam3_pcs import *

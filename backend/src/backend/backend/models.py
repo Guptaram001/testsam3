@@ -391,6 +391,7 @@ class PluginRunResult(models.Model):
     TYPE_NDARRAY = "NPY"
     TYPE_REID_DATA = "RID"
     TYPE_TEAMS_DATA = "TID"
+    TYPE_COCO = "COC"
     TYPE = {
         TYPE_VIDEO: "VIDEO",
         TYPE_IMAGES: "IMAGES",
@@ -409,7 +410,8 @@ class PluginRunResult(models.Model):
         TYPE_KPI: "KPI",
         TYPE_NDARRAY: "NPY",
         TYPE_REID_DATA: "RID",
-        TYPE_TEAMS_DATA: "TID"
+        TYPE_TEAMS_DATA: "TID",
+        TYPE_COCO: "COCO",
     }
     type = models.CharField(
         max_length=3,

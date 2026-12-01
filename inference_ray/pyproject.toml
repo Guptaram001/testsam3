@@ -48,6 +48,9 @@ dependencies = [
     # "torchreid",
     "click==8.2.1",
     "gpustat>=1.1.1",
+    "pycocotools>=2.0.8",
+    "einops>=0.8",
+    "setuptools<81",
 ]
 
 [tool.setuptools]
@@ -68,6 +71,7 @@ tracking = [
      "bytetrack",
      "torchreid",
      "gta-link",
+     "sam3"
 ]
 
 [tool.uv.sources]
@@ -77,3 +81,4 @@ utils = { workspace = true }
 bytetrack = { path = "third_party/ByteTrack" }
 torchreid = { path = "third_party/sportsreid" }
 gta-link = { path = "third_party/gta_link" }
+sam3 = { path = "third_party/sam3" }
